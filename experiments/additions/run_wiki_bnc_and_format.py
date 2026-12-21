@@ -11,12 +11,12 @@ import numpy as np
 import scipy.sparse as sp
 from scipy.sparse.linalg import eigsh
 
-SCRATCH = Path(r"C:\Users\zhq52\.gemini\antigravity\brain\99879869-4473-4156-8168-0848381e4737\scratch")
-sys.path.insert(0, str(SCRATCH))
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from run_wikirfa_exp3 import SparseInstance, load_wikirfa, run_ma, build_perturbed
 
-UNIFIED_JSON = SCRATCH / "unified_sparse_and_macro_ablation.json"
-WIKI_JSON = SCRATCH / "wikirfa_exp3_results.json"
+UNIFIED_JSON = ROOT / "outputs/unified_sparse_and_macro_ablation.json"
+WIKI_JSON = ROOT / "outputs/wikirfa_exp3_results.json"
 
 
 def run_bnc_wiki():
@@ -24,7 +24,7 @@ def run_bnc_wiki():
     pre_inst = SparseInstance(n, u, v, w_orig, np.zeros(n), omega=0.0)
     best_N, best_pre_h = None, float("inf")
     for r in range(5):
-        S_p, h_p, _ = run_ma(pre_inst, pop_size=50, pool_size=50, max_gen=25, seed=42 + r)
+        S_p, h_p, _ = run_ma(pre_inst, pop_size=200, pool_size=100, max_gen=50, seed=42 + r)
         if h_p < best_pre_h:
             best_pre_h, best_N = h_p, S_p
 

@@ -11,7 +11,7 @@ from scipy.linalg import eigh
 from scipy.stats import wilcoxon
 
 import sys
-ROOT = Path(r"e:\codebuddy code\code for paper")
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 from communitybalance.energy import energy
 from communitybalance.generator import generate

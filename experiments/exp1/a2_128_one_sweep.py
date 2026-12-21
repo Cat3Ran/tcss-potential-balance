@@ -110,12 +110,12 @@ SOLVER_CLASSES = {
 def table_i_parameters():
     """Table I of the manuscript, taken literally."""
     return {
-        'MA': {'pop_size': 50, 'pool_size': 50, 'max_gen': 25, 'pc': 0.9,
+        'MA': {'pop_size': 50, 'pool_size': 50, 'max_gen': 50, 'pc': 0.9,
                'pm': 0.1, 'tournament_size': 2, 'use_delta_local_search': True},
-        'GA': {'pop_size': 50, 'pool_size': 50, 'max_gen': 25, 'pc': 0.9,
+        'GA': {'pop_size': 50, 'pool_size': 50, 'max_gen': 50, 'pc': 0.9,
                'pm': 0.1, 'tournament_size': 2},
-        'Greedy': {'max_restarts': 100},
-        'PSO': {'n_particles': 100, 'max_iter': 25},
+        'Greedy': {'max_restarts': 5},
+        'PSO': {'n_particles': 100, 'max_iter': 50},
         'SA': {'max_iter': SA_NOMINAL_STEPS, 'T0': SA_T0, 'T_min': SA_T_MIN,
                'alpha': sa_alpha(SA_NOMINAL_STEPS)},
     }

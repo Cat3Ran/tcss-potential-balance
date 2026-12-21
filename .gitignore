@@ -8,5 +8,6 @@ build/
 venv/
 .pytest_cache/
 results/
+outputs/
 .DS_Store
 Thumbs.db

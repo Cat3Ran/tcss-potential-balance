@@ -16,15 +16,14 @@ from scipy.linalg import eigh
 from scipy.stats import ttest_rel
 
 ROOT = Path(__file__).resolve().parents[2]
-PARENT_ROOT = ROOT.parent
 sys.path.insert(0, str(ROOT / "src"))
 
 from communitybalance.energy import energy
 from communitybalance.generator import generate
 from communitybalance.plot_style import ALGO_COLORS, ALGO_LINESTYLES, ALGO_MARKERS, apply_style
 
-TRAJ_CSV = PARENT_ROOT / "results/exp1/a2/diagnostics/size_128_five_one_sweep/a2_mean_trajectory.csv"
-TRIALS_CSV = PARENT_ROOT / "results/exp1/a2/diagnostics/size_128_five_one_sweep/a2_trials.csv"
+TRAJ_CSV = ROOT / "results/exp1/a2/diagnostics/size_128_five_one_sweep/a2_mean_trajectory.csv"
+TRIALS_CSV = ROOT / "results/exp1/a2/diagnostics/size_128_five_one_sweep/a2_trials.csv"
 OUT_FIG5 = ROOT / "outputs/fig5.png"
 OUT_FIG5.parent.mkdir(parents=True, exist_ok=True)
 

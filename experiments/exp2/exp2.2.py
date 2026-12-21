@@ -44,7 +44,7 @@ SCANS = ("mu2_pn", "mu1_pe")
 FULL_MA = {
     "pop_size": 50,
     "pool_size": 50,
-    "max_gen": 25,
+    "max_gen": 50,
     "pc": 0.9,
     "pm": 0.1,
     "tournament_size": 2,

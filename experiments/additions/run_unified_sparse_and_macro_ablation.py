@@ -15,15 +15,13 @@ import scipy.sparse as sp
 from scipy.linalg import eigh
 from scipy.sparse.linalg import eigsh
 
-ROOT = Path(r"e:\codebuddy code\code for paper")
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT / "experiments/exp3_real_networks"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import run_exp3 as exp3
 from communitybalance.markers import POTENTIAL_EDGE, POTENTIAL_NODE
-
-SCRATCH = Path(r"C:\Users\zhq52\.gemini\antigravity\brain\99879869-4473-4156-8168-0848381e4737\scratch")
-sys.path.insert(0, str(SCRATCH))
 from run_wikirfa_exp3 import SparseInstance, run_ma, run_ga, run_greedy, run_pso, run_sa, load_wikirfa, build_perturbed
 
 
@@ -55,7 +53,7 @@ def run_bnc_sparse(inst: SparseInstance) -> tuple[np.ndarray, float, float]:
 
 
 def run_ma_variant(inst: SparseInstance, use_voting=True, use_ls=True, pop_size=50, pool_size=50,
-                   max_gen=25, candidate_budget=None, seed=42):
+                   max_gen=50, candidate_budget=None, seed=42):
     rng = np.random.default_rng(seed)
     n = inst.n
     P = rng.choice([-1.0, 1.0], size=(pop_size, n))
@@ -116,7 +114,7 @@ def run_macrophage_ablation():
     # Measure nominal MA-Full budget
     nom_evals = []
     for tr in range(5):
-        _, _, _, _, ev = run_ma_variant(inst, True, True, max_gen=25, seed=7000 + tr)
+        _, _, _, _, ev = run_ma_variant(inst, True, True, max_gen=50, seed=7000 + tr)
         nom_evals.append(ev)
     B_full = int(round(np.mean(nom_evals)))
     print(f"Macrophage nominal MA-Full evals = {B_full}", flush=True)
@@ -125,7 +123,7 @@ def run_macrophage_ablation():
         out[regime] = {}
         for vname, uv, uls in variants:
             hs, ees, ens, evs, sols = [], [], [], [], []
-            mg = 25 if budget is None else 500
+            mg = 50 if budget is None else 500
             for tr in range(5):
                 S, h, ee, en, ev = run_ma_variant(inst, uv, uls, max_gen=mg, candidate_budget=budget, seed=7000 + tr)
                 hs.append(h); ees.append(ee); ens.append(en); evs.append(ev); sols.append(S)
@@ -188,6 +186,8 @@ def run_unified_egfr_macro_bnc():
 if __name__ == "__main__":
     macro_abl = run_macrophage_ablation()
     unified_exp3 = run_unified_egfr_macro_bnc()
-    res_path = SCRATCH / "unified_sparse_and_macro_ablation.json"
+    out_dir = ROOT / "outputs"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    res_path = out_dir / "unified_sparse_and_macro_ablation.json"
     res_path.write_text(json.dumps({"macro_ablation": macro_abl, "unified_exp3": unified_exp3}, indent=2), encoding="utf-8")
     print("Saved:", res_path, flush=True)

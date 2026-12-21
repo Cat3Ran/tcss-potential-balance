@@ -147,7 +147,7 @@ class SparseInstance:
         return S, cur_h, self.n
 
 
-def run_ma(inst: SparseInstance, pop_size=50, pool_size=50, max_gen=25, pc=0.9, pm=0.1, seed=42):
+def run_ma(inst: SparseInstance, pop_size=50, pool_size=50, max_gen=50, pc=0.9, pm=0.1, seed=42):
     rng = np.random.default_rng(seed)
     n = inst.n
     P = rng.choice([-1.0, 1.0], size=(pop_size, n))
@@ -186,7 +186,7 @@ def run_ma(inst: SparseInstance, pop_size=50, pool_size=50, max_gen=25, pc=0.9, 
     return P[best], float(fit[best]), evals
 
 
-def run_ga(inst: SparseInstance, pop_size=50, pool_size=50, max_gen=25, pc=0.9, pm=0.1, seed=42):
+def run_ga(inst: SparseInstance, pop_size=50, pool_size=50, max_gen=50, pc=0.9, pm=0.1, seed=42):
     rng = np.random.default_rng(seed)
     n = inst.n
     P = rng.choice([-1.0, 1.0], size=(pop_size, n))
@@ -227,7 +227,7 @@ def run_greedy(inst: SparseInstance, restarts=5, seed=42):
     return best_S, float(best_h), evals
 
 
-def run_pso(inst: SparseInstance, n_particles=100, max_iter=25, seed=42):
+def run_pso(inst: SparseInstance, n_particles=100, max_iter=50, seed=42):
     rng = np.random.default_rng(seed)
     n = inst.n
     X = rng.choice([-1.0, 1.0], size=(n_particles, n))
@@ -356,7 +356,7 @@ def main():
     pre_inst = SparseInstance(n, u, v, w_orig, np.zeros(n), omega=0.0)
     best_N, best_pre_h = None, float("inf")
     for r in range(5):
-        S_p, h_p, _ = run_ma(pre_inst, pop_size=50, pool_size=50, max_gen=25, seed=42 + r)
+        S_p, h_p, _ = run_ma(pre_inst, pop_size=200, pool_size=100, max_gen=50, seed=42 + r)
         if h_p < best_pre_h:
             best_pre_h, best_N = h_p, S_p
     print(f"Pre-partitioning (omega=0, 5 runs): best E_e={best_pre_h:.1f}, Init(+1/-1)={int(np.sum(best_N>0))}/{int(np.sum(best_N<0))}", flush=True)

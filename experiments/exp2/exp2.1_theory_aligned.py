@@ -744,7 +744,7 @@ def main():
         # Table I of the manuscript: population 50, maximum generation 100, pc 0.9,
         # pm 0.1, tournament 2.  The mating pool is not printed there, so it equals
         # the population size, which keeps |P_off| = S_pop as Algorithm 1 assumes.
-        pop_size, pool_size, max_gen, num_runs = 50, 50, 25, 5
+        pop_size, pool_size, max_gen, num_runs = 50, 50, 50, 5
         workers = max(1, args.workers)
 
     if args.omega is not None:
