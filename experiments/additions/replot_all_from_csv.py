@@ -86,7 +86,7 @@ def replot_fig6():
     mu_vals, om_vals, em, es, nm, ns = _load_exp2_matrices(
         ROOT / "results/exp2/2a/official/omega_coarse_network_seed.csv", "omega"
     )
-    fig, axes = plt.subplots(1, 2, figsize=(12.6, 5.8))
+    fig, axes = plt.subplots(1, 2, figsize=(12.6, 5.0))
     colors = list(SCAN_COLORS)
     line_styles = ["-", "--", "-.", ":", (0, (5, 1)), (0, (3, 1, 1, 1))]
     markers = ["o", "s", "^", "D", "v", "P"]
@@ -123,10 +123,7 @@ def replot_fig6():
         ax.legend(fontsize=12.0, loc="lower left")
 
     fig.suptitle(r"Cross-Instance Solution-Space Consistency at Different $\omega$ Values", fontsize=17.5)
-    fig.text(0.5, 0.012,
-             "Note: Lines use true coordinates; markers/error bars are slightly offset horizontally to separate overlapping curves.",
-             ha="center", fontsize=11.0, color=INK["note"])
-    fig.tight_layout(rect=(0, 0.05, 1, 0.95))
+    fig.tight_layout(rect=(0, 0, 1, 0.94))
     fig.savefig(OUT / "fig6.png", dpi=250, bbox_inches="tight", facecolor="white")
     plt.close(fig)
     print("Replotted fig6.png")
@@ -137,7 +134,7 @@ def replot_fig7():
     mu_vals, om_vals, em, _, nm, _ = _load_exp2_matrices(
         ROOT / "results/exp2/2b/official/omega_fine_network_seed.csv", "omega"
     )
-    fig, axes = plt.subplots(1, 2, figsize=(12.6, 5.8))
+    fig, axes = plt.subplots(1, 2, figsize=(12.6, 5.0))
     colors = list(SCAN_COLORS)
     line_styles = ["-", "--", "-.", ":", (0, (5, 1)), (0, (3, 1, 1, 1))]
     om_arr = np.asarray(om_vals, dtype=float)

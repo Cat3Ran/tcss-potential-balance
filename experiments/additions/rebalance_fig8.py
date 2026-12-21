@@ -169,12 +169,12 @@ def main():
                 ax.axvline(x=0.0, ymin=0.08, ymax=0.92, color="#777777", ls=":", lw=0.65, alpha=0.55)
             ax.set_xlim(*xlim)
             ax.set_ylim(-1.08, 1.08)
-            ax.set_title(title, fontsize=7.6, pad=2.0)
+            ax.set_title(title, fontsize=7.2, pad=2.0)
             ax.axis("off")
             ax.set_aspect("equal")
 
-        fig.subplots_adjust(left=0.015, right=0.985, bottom=0.01, top=0.87, wspace=0.02)
-        fig.savefig(OUT_SUB / fname, dpi=400, facecolor="white")
+        fig.subplots_adjust(left=0.04, right=0.985, bottom=0.01, top=0.87, wspace=0.03)
+        fig.savefig(OUT_SUB / fname, dpi=400, bbox_inches="tight", pad_inches=0.03, facecolor="white")
         plt.close(fig)
         print(f"Rebalanced {fname}")
 
