@@ -33,22 +33,23 @@ def replot_fig4():
         grid[pe_idx[float(r["pe"])], pn_idx[float(r["pn"])]] = float(r["mean_nmi"])
 
     colours = [SEQUENCE_CMAP(0.06 + 0.88 * i / max(1, len(pn_vals) - 1)) for i in range(len(pn_vals))]
-    fig, ax = plt.subplots(figsize=(5.8, 4.0))
+    fig, ax = plt.subplots(figsize=(6.4, 3.4))
     for col, pn in enumerate(pn_vals):
-        ax.plot(pe_vals, grid[:, col], color=colours[col], marker="o", markersize=4.0,
-                linewidth=1.5, label=rf"$p_n$ = {pn:.2f}")
-    ax.set_xlabel(r"Potential-edge ratio $p_e$", fontsize=12.5)
-    ax.set_ylabel("Mean pairwise NMI", fontsize=12.5)
+        ax.plot(pe_vals, grid[:, col], color=colours[col], marker="o", markersize=4.2,
+                linewidth=1.6, label=rf"$p_n = {pn:.2f}$")
+    ax.set_xlabel(r"Potential-edge ratio $p_e$", fontsize=12.0)
+    ax.set_ylabel("Mean pairwise NMI", fontsize=12.0)
     ax.set_xlim(pe_vals[0] - 0.015, pe_vals[-1] + 0.015)
     ax.set_ylim(0.0, 1.05)
     ax.set_xticks(pe_vals)
-    ax.set_xticklabels([f"{v:.2f}" for v in pe_vals], fontsize=10.5, rotation=45)
-    ax.tick_params(axis="y", labelsize=11)
+    ax.set_xticklabels([f"{v:.2f}" for v in pe_vals], fontsize=10.5, rotation=35, ha="right")
+    ax.tick_params(axis="y", labelsize=10.5)
     ax.grid(True, linestyle="--", alpha=0.28)
-    ax.legend(fontsize=10.2, ncol=4, loc="upper center", bbox_to_anchor=(0.5, -0.22),
-              frameon=False, handlelength=1.4, columnspacing=0.95)
+    ax.legend(fontsize=9.8, ncol=1, loc="center left", bbox_to_anchor=(1.02, 0.5),
+              frameon=True, edgecolor="#CCCCCC", facecolor="white",
+              handlelength=1.4, labelspacing=0.28)
     ax.set_title("Output-partition consistency of MA\n"
-                 r"$\mu_1=\mu_2=0.2$, $V=20$, $\omega=0.5$", fontsize=12.5)
+                 r"$\mu_1=\mu_2=0.2$, $|V|=20$, $\omega=0.5$", fontsize=12.0)
     fig.tight_layout()
     fig.savefig(OUT / "fig4.png", dpi=300, bbox_inches="tight", facecolor="white")
     plt.close(fig)

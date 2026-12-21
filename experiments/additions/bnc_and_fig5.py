@@ -106,7 +106,7 @@ def main():
                 (float(row["assessments"]), float(row["mean_energy"]))
             )
 
-    fig, axes = plt.subplots(4, 4, figsize=(9.8, 7.6), sharex=True)
+    fig, axes = plt.subplots(4, 4, figsize=(11.2, 6.8), sharex=True)
     algos = ("MA", "GA", "Greedy", "PSO", "SA")
     for r, pn in enumerate(pn_vals):
         for c, pe in enumerate(pe_vals):
@@ -121,8 +121,8 @@ def main():
                     linestyle=ALGO_LINESTYLES[alg],
                     marker=ALGO_MARKERS[alg],
                     markevery=max(1, len(xs) // 10),
-                    markersize=4.0,
-                    linewidth=1.8 if alg == "MA" else 1.35,
+                    markersize=3.8,
+                    linewidth=1.8 if alg == "MA" else 1.3,
                     label=alg if (r == 0 and c == 0) else None,
                     zorder=4 if alg == "MA" else 3,
                 )
@@ -130,18 +130,18 @@ def main():
             ax.plot([x_min, x_max], [bnc_cfg[(pe, pn)]] * 2, color="#0072B2", ls="--", lw=1.9,
                     label="BNC" if (r == 0 and c == 0) else None, zorder=6)
             ax.set_xscale("log")
-            ax.set_title(f"$p_e={pe:.1f},\\ p_n={pn:.1f}$", fontsize=12.5, pad=4)
-            ax.tick_params(labelsize=10.5)
+            ax.set_title(f"$p_e={pe:.1f},\\ p_n={pn:.1f}$", fontsize=11.5, pad=3)
+            ax.tick_params(labelsize=9.8)
             ax.grid(True, ls=":", alpha=0.45)
             if r == 3:
-                ax.set_xlabel("Assessed candidates (log)", fontsize=11.5)
+                ax.set_xlabel("Assessed candidates (log)", fontsize=11.0)
             if c == 0:
-                ax.set_ylabel("Energy $H$", fontsize=11.5)
+                ax.set_ylabel("Energy $H$", fontsize=11.0)
 
     handles, labels = axes[0, 0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", ncol=6, frameon=True,
-               fontsize=12.5, bbox_to_anchor=(0.5, 0.995))
-    fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.945))
+               fontsize=11.8, bbox_to_anchor=(0.5, 0.995))
+    fig.tight_layout(rect=(0.0, 0.0, 1.0, 0.94))
     fig.savefig(OUT_FIG5, dpi=300, facecolor="white")
     plt.close(fig)
     print("Regenerated:", OUT_FIG5)
