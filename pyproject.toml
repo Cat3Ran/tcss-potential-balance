@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "communitybalance"
+version = "0.1.0"
+description = "Memetic algorithm experiments for signed network community detection"
+requires-python = ">=3.10"
+dependencies = ["numpy", "scipy", "matplotlib", "scikit-learn"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
