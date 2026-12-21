@@ -23,16 +23,16 @@ import exp3_network_maps as exp3_maps
 OUT_SUB = ROOT / "outputs/fig8_panels"
 OUT_SUB.mkdir(parents=True, exist_ok=True)
 
-# Higher lightness, lower saturation academic palette
+# Slightly higher saturation, clean bright academic palette
 PAL = {
-    "n_pos": "#E2837B",      # soft coral red (+1 node)
-    "n_neg": "#74A9CF",      # soft steel blue (-1 node)
-    "n_zero": "#B8BDC4",     # soft silver gray (potential node)
-    "e_pos": "#6BB880",      # muted sage green (+1 edge)
-    "e_neg": "#E0827D",      # muted rose red (-1 edge)
-    "e_zero": "#B8B8B8",     # soft gray (potential edge)
-    "box_pos": "#D98A82",
-    "box_neg": "#7EAAD0",
+    "n_pos": "#DE5246",      # coral red (+1 node)
+    "n_neg": "#428BCA",      # steel blue (-1 node)
+    "n_zero": "#A8AFB8",     # silver gray (potential node)
+    "e_pos": "#38A357",      # sage green (+1 edge)
+    "e_neg": "#DE4E47",      # rose red (-1 edge)
+    "e_zero": "#A8A8A8",     # soft gray (potential edge)
+    "box_pos": "#D6584D",
+    "box_neg": "#4A8CC7",
 }
 
 def soft_node_colours(N):
@@ -169,11 +169,11 @@ def main():
                 ax.axvline(x=0.0, ymin=0.08, ymax=0.92, color="#777777", ls=":", lw=0.65, alpha=0.55)
             ax.set_xlim(*xlim)
             ax.set_ylim(-1.08, 1.08)
-            ax.set_title(title, fontsize=5.8, pad=1.0)
+            ax.set_title(title, fontsize=7.6, pad=2.0)
             ax.axis("off")
             ax.set_aspect("equal")
 
-        fig.subplots_adjust(left=0.015, right=0.985, bottom=0.01, top=0.90, wspace=0.02)
+        fig.subplots_adjust(left=0.015, right=0.985, bottom=0.01, top=0.87, wspace=0.02)
         fig.savefig(OUT_SUB / fname, dpi=400, facecolor="white")
         plt.close(fig)
         print(f"Rebalanced {fname}")
@@ -190,9 +190,9 @@ def main():
         Line2D([], [], color=PAL["e_neg"], lw=1.35, ls="--", label=r"Negative edge ($-1$)"),
         Line2D([], [], color=PAL["e_zero"], lw=1.35, ls=":", label=r"Potential edge ($0$)"),
     ]
-    lfig = plt.figure(figsize=(7.2, 0.40))
+    lfig = plt.figure(figsize=(7.8, 0.46))
     lfig.legend(handles=handles, loc="center", ncol=6, frameon=True, edgecolor="#CCCCCC",
-                facecolor="white", fontsize=7.5, handletextpad=0.45, columnspacing=1.05)
+                facecolor="white", fontsize=9.5, handletextpad=0.45, columnspacing=1.05)
     lfig.savefig(OUT_SUB / "fig_real_legend.png", dpi=400, bbox_inches="tight", pad_inches=0.03, facecolor="white")
     plt.close(lfig)
     print("Rebalanced fig_real_legend.png")
